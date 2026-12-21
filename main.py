@@ -30,6 +30,10 @@ def validate(text):
         raise ValueError("the shouted thermostat news must stay in the line")
     if not text.endswith("- Grandpa"):
         raise ValueError("grandpa signs his texts")
+    shouted = text.split("whispering:", 1)[1]
+    letters = [c for c in shouted if c.isalpha()]
+    if not letters or sum(c.isupper() for c in letters) < len(letters) * 0.8:
+        raise ValueError("the whisper must still come out shouted")
     return len(text)
 
 
